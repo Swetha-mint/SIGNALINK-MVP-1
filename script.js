@@ -532,8 +532,7 @@ const HAND_CONNECTIONS = [
 function drawHands(result) {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // The camera remains an input sensor only. The user sees the
-  // processed landmark representation instead of the raw video.
+  // Mirror the landmark skeleton so it follows the user's hand like a mirror.
   ctx.save();
   ctx.translate(canvas.width, 0);
   ctx.scale(-1, 1);
@@ -544,10 +543,12 @@ function drawHands(result) {
   }
 
   for (const hand of result.landmarks) {
-    ctx.strokeStyle = "#ff7a00";
-    ctx.lineWidth = Math.max(2, canvas.width / 420);
+    // Draw a dark outline first so the connected skeleton stays visible
+    // against both bright and dark backgrounds.
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
+    ctx.lineWidth = Math.max(5, canvas.width / 150);
+    ctx.strokeStyle = "rgba(23, 23, 23, 0.9)";
 
     for (const [a, b] of HAND_CONNECTIONS) {
       const p1 = hand[a];
@@ -558,15 +559,33 @@ function drawHands(result) {
       ctx.stroke();
     }
 
-    for (const point of hand) {
+    // Orange centre line makes every finger and palm connection clear.
+    ctx.lineWidth = Math.max(2.5, canvas.width / 300);
+    ctx.strokeStyle = "#ff7a00";
+    for (const [a, b] of HAND_CONNECTIONS) {
+      const p1 = hand[a];
+      const p2 = hand[b];
       ctx.beginPath();
-      ctx.fillStyle = "#ffffff";
-      ctx.arc(point.x * canvas.width, point.y * canvas.height, Math.max(4, canvas.width / 115), 0, Math.PI * 2);
+      ctx.moveTo(p1.x * canvas.width, p1.y * canvas.height);
+      ctx.lineTo(p2.x * canvas.width, p2.y * canvas.height);
+      ctx.stroke();
+    }
+
+    // Draw visible joint markers on top of the connecting bones.
+    for (const point of hand) {
+      const x = point.x * canvas.width;
+      const y = point.y * canvas.height;
+      ctx.beginPath();
+      ctx.fillStyle = "#fffaf5";
+      ctx.strokeStyle = "#171717";
+      ctx.lineWidth = Math.max(1.5, canvas.width / 500);
+      ctx.arc(x, y, Math.max(4.5, canvas.width / 130), 0, Math.PI * 2);
       ctx.fill();
+      ctx.stroke();
 
       ctx.beginPath();
       ctx.fillStyle = "#ff7a00";
-      ctx.arc(point.x * canvas.width, point.y * canvas.height, Math.max(2.2, canvas.width / 190), 0, Math.PI * 2);
+      ctx.arc(x, y, Math.max(2.2, canvas.width / 240), 0, Math.PI * 2);
       ctx.fill();
     }
   }
