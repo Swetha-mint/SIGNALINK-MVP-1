@@ -1,10 +1,10 @@
-const CACHE_NAME = "signalink-mvp-2-v1";
+const CACHE_NAME = "signalink-mvp-1-v2";
 
 const APP_SHELL = [
   "./",
   "./index.html",
   "./style.css",
-  "./script.js?v=20261005-6",
+  "./script.js?v=20261218-skeleton",
   "./favicon.svg?v=20261005-2",
   "./manifest.webmanifest"
 ];
