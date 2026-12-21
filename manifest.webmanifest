@@ -1,11 +1,11 @@
 {
-  "name": "SIGNALINK MVP-2",
+  "name": "SIGNALINK MVP-1",
   "short_name": "SIGNALINK",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#111111",
-  "description": "Offline-first assistive communication prototype.",
+  "description": "Browser-based assistive communication proof of concept.",
   "icons": [
     {
       "src": "favicon.svg",
