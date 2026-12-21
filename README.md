@@ -95,6 +95,6 @@ Feedback on usability, recognition reliability, accessibility and the hardware c
 
 ## Licence
 
-This project is licensed under the **GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later)**. See [LICENSE](LICENSE) for the licence text.
+This project is licensed under the **Apache License 2.0**. See [LICENSE](LICENSE) for the licence text.
 
 Copyright © 2026 Swetha Senthilkumar.
