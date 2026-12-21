@@ -40,7 +40,7 @@
     <section class="camera-panel">
       <div class="camera-frame landmark-view" aria-label="Live hand landmark representation">
         <video id="camera" autoplay playsinline muted aria-hidden="true"></video>
-        <canvas id="overlay"></canvas>
+        <canvas id="overlay" aria-label="Connected hand landmark visualization"></canvas>
         <div class="camera-placeholder" id="cameraPlaceholder">Hand landmark view will appear here.</div>
         <div class="sensor-label">CAMERA SENSOR · LANDMARK OUTPUT</div>
       </div>
@@ -71,10 +71,10 @@
     </section>
 
     <section class="output-card landmark-card" aria-live="polite">
-      <p class="eyebrow">MVP-2A → LANDMARK REPRESENTATION</p>
+      <p class="eyebrow">TECHNICAL VIEW · LANDMARK REPRESENTATION</p>
       <div class="landmark-stats">
         <div><strong id="landmarkCount">0 / 21</strong><small>LANDMARKS</small></div>
-        <div><strong id="bitCount">0 / 147</strong><small>COMPACT BITS</small></div>
+        <div><strong id="bitCount">0 / 147</strong><small>ENCODED BITS</small></div>
       </div>
       <div class="matrix-label">3 × 7 QUANTIZED MATRIX</div>
       <pre id="landmarkMatrix" class="landmark-matrix">Waiting for hand landmarks…</pre>
@@ -82,9 +82,9 @@
     </section>
 
     <section class="output-card temporal-card" aria-live="polite">
-      <p class="eyebrow">MVP-1.5 → TEMPORAL BUFFER</p>
+      <p class="eyebrow">MESSAGE SEQUENCE</p>
       <div id="buffer" class="buffer"><span class="empty">[ empty ]</span></div>
-      <div class="sequence-label">COMMUNICATION</div>
+      <div class="sequence-label">MESSAGE OUTPUT</div>
       <div id="sequence" class="sequence">Waiting for gesture events…</div>
       <p id="eventCount" class="confidence">0 events in buffer</p>
 
