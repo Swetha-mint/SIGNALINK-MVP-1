@@ -144,9 +144,9 @@ function updateOfflineStatus() {
   if (!offlineBadge) return;
 
   if (!navigator.onLine) {
-    offlineBadge.textContent = "OFFLINE MODE: LOCAL APP";
+    offlineBadge.textContent = "OFFLINE · CACHED RESOURCES MAY VARY";
   } else if (navigator.serviceWorker?.controller) {
-    offlineBadge.textContent = "OFFLINE READY";
+    offlineBadge.textContent = "APP CACHE ACTIVE · MODEL NOT VERIFIED";
   } else {
     offlineBadge.textContent = "ONLINE: INSTALLING OFFLINE CACHE…";
   }
@@ -481,19 +481,11 @@ function renderLandmarkRepresentation(landmarks) {
     points.map(p => quantize7(p.z))
   ];
 
-  const bits = matrix.flat().map(v => v.toString(2).padStart(7,"0")).join("");
-  const transformed = bits.split("");
-
-  for (let i = 0; i + 2 < transformed.length; i += 3) {
-    transformed[i + 2] =
-      (Number(transformed[i + 2]) ^ (Number(transformed[i]) & Number(transformed[i + 1]))).toString();
-  }
-
   landmarkCountEl.textContent = "21 / 21";
   bitCountEl.textContent = "147 / 147";
   landmarkMatrixEl.textContent = matrix.map(row => "[ " + row.join("  ") + " ]").join("\n");
   landmarkStatusEl.textContent =
-    "21 landmarks → 7 representative points → 3 × 7 matrix → 147-bit token → reversible mapping.";
+    "21 landmarks → 7 representative points → 3 × 7 matrix → 147-bit quantized representation.";
 }
 
 function classifyGesture(lm) {
