@@ -469,7 +469,7 @@ function renderLandmarkRepresentation(landmarks) {
     landmarkCountEl.textContent = "0 / 21";
     bitCountEl.textContent = "0 / 147";
     landmarkMatrixEl.textContent = "Waiting for hand landmarks…";
-    landmarkStatusEl.textContent = "2A representation inactive until a hand is detected.";
+    landmarkStatusEl.textContent = "Quantized landmark representation inactive until a hand is detected.";
     return;
   }
 
