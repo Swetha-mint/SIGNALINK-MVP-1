@@ -170,3 +170,21 @@ footer{display:flex;justify-content:space-between;gap:16px;margin-top:22px;color
 .hardware-page .back-link{display:inline-block;margin-top:16px;color:var(--ink);font-weight:800;text-decoration:none}
 .hardware-page .back-link:hover{color:var(--orange)}
 @media(max-width:640px){.brand{flex-wrap:wrap}.hardware-link{margin-left:0;order:3}.mvp-tag{margin-left:auto}.hardware-page .contribution-grid{grid-template-columns:1fr}}
+
+
+/* UI/UX refinement: clearer status layout and visible keyboard focus */
+.status-card{flex-wrap:wrap}
+.offline-badge{order:4;margin-left:auto;margin-bottom:0}
+.brand .hardware-link{margin-left:auto}
+.brand .mvp-tag{margin-left:0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+button{min-height:44px}
+.hardware-link{min-height:40px;display:inline-flex;align-items:center}
+@media(max-width:640px){
+.status-card{align-items:flex-start}
+.offline-badge{margin-left:22px}
+.brand .hardware-link{margin-left:0}
+.brand .mvp-tag{margin-left:auto}
+.camera-panel .controls{display:grid;grid-template-columns:1fr}
+.camera-panel .controls button{width:100%}
+}
